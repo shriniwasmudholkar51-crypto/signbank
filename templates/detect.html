@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <title>Detection | SignBank</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+
+<a href="/" class="back-btn">⬅ Back</a>
+
+<h2 class="page-title">Live Gesture Detection</h2>
+
+<div class="card">
+    <img src="{{ url_for('video_feed') }}" class="video">
+
+<div class="result">
+    <h3>Detected Gesture:</h3>
+    <p id="gestureText">Waiting...</p>
+</div>
+
+<script>
+    setInterval(() => {
+        fetch("/get_gesture")
+            .then(res => res.json())
+            .then(data => {
+                document.getElementById("gestureText").innerText = data.gesture;
+            });
+    }, 500);
+</script>
+
+
+    <div class="result">
+        <h3>Detected Gesture:</h3>
+        <p id="gestureText">Waiting...</p>
+    </div>
+</div>
+
+</body>
+</html>
